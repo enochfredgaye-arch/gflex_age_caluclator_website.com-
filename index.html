@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-FleX Age Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #fee2e2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .calculator-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid #fecaca;
+            max-width: 400px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #dc2626 0%, #2563eb 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .calendar-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: #2563eb;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            font-size: 1rem;
+            border: 2px solid #93c5fd;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="date"]:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            padding: 8px;
+            background: #fef2f2;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #dc2626 0%, #2563eb 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .age-display {
+            background: linear-gradient(135deg, #eff6ff 0%, #fee2e2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #fecaca;
+        }
+
+        .age-display h3 {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .age-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .age-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .age-item:hover {
+            border-color: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .age-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #dc2626;
+            margin-bottom: 5px;
+        }
+
+        .age-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        .next-birthday {
+            background: linear-gradient(135deg, #fee2e2 0%, #eff6ff 100%);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #93c5fd;
+        }
+
+        .next-birthday h4 {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #dc2626;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .birthday-countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: #1e3a8a;
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .age-grid {
+                gap: 10px;
+            }
+            
+            .age-item {
+                padding: 15px;
+            }
+            
+            .age-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="header">
+            <h1>
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+                </svg>
+                G-FleX Age Calculator
+            </h1>
+            <p>Discover your exact age and countdown to your next birthday</p>
+        </div>
+        
+        <div class="content">
+            <div class="input-group">
+                <label for="birthdate">When were you born?</label>
+                <div class="input-wrapper">
+                    <svg class="calendar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+                    </svg>
+                    <input type="date" id="birthdate" max="">
+                </div>
+                <div class="error" id="error"></div>
+            </div>
+            
+            <button class="calculate-btn" onclick="calculateAge()">Calculate My Age</button>
+            
+            <div class="result" id="result">
+                <div class="age-display">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        Your Exact Age
+                    </h3>
+                    <div class="age-grid">
+                        <div class="age-item">
+                            <div class="age-number" id="years">0</div>
+                            <div class="age-label">Years</div>
+                        </div>
+                        <div class="age-item">
+                            <div class="age-number" id="months">0</div>
+                            <div class="age-label">Months</div>
+                        </div>
+                        <div class="age-item">
+                            <div class="age-number" id="days">0</div>
+                            <div class="age-label">Days</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="next-birthday">
+                    <h4>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        Next Birthday In
+                    </h4>
+                    <div class="birthday-countdown">
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="nextMonths">0</div>
+                            <div class="countdown-label">Months</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="nextDays">0</div>
+                            <div class="countdown-label">Days</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set max date to today
+        document.getElementById('birthdate').max = new Date().toISOString().split('T')[0];
+
+        function calculateAge() {
+            const birthdateInput = document.getElementById('birthdate');
+            const errorDiv = document.getElementById('error');
+            const resultDiv = document.getElementById('result');
+            
+            const birthdate = birthdateInput.value;
+            
+            if (!birthdate) {
+                errorDiv.textContent = 'Please enter your birthdate';
+                errorDiv.style.display = 'block';
+                resultDiv.classList.remove('show');
+                return;
+            }
+            
+            const birthDate = new Date(birthdate);
+            const today = new Date();
+            
+            if (birthDate > today) {
+                errorDiv.textContent = 'Birthdate cannot be in the future';
+                errorDiv.style.display = 'block';
+                resultDiv.classList.remove('show');
+                return;
+            }
+            
+            errorDiv.style.display = 'none';
+            
+            // Calculate age
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+            
+            if (days < 0) {
+                months--;
+                const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += lastMonth.getDate();
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            // Calculate next birthday
+            const nextBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+            if (nextBirthday < today) {
+                nextBirthday.setFullYear(today.getFullYear() + 1);
+            }
+            
+            const diffTime = nextBirthday.getTime() - today.getTime();
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            const nextMonths = Math.floor(diffDays / 30);
+            const nextDays = diffDays % 30;
+            
+            // Update display
+            document.getElementById('years').textContent = years;
+            document.getElementById('months').textContent = months;
+            document.getElementById('days').textContent = days;
+            document.getElementById('nextMonths').textContent = nextMonths;
+            document.getElementById('nextDays').textContent = nextDays;
+            
+            resultDiv.classList.add('show');
+        }
+    </script>
+</body>
+</html>
+
